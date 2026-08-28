@@ -1,0 +1,545 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixly</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="screen-login" class="screen active">
+    <div class="phone-container">
+      <div class="auth-header">
+        <div class="logo-circle">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h1 class="app-title">Fixly</h1>
+        <p class="app-subtitle">Reporta, mejora tu comunidad</p>
+      </div>
+      <div class="auth-form">
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <input type="email" id="login-email" placeholder="Correo electrónico" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input type="password" id="login-password" placeholder="Contraseña" />
+        </div>
+        <div class="forgot-link" onclick="showScreen('screen-recover')">¿Olvidaste tu contraseña?</div>
+        <button class="btn-primary" onclick="doLogin()">Iniciar sesión</button>
+        <div class="divider"><span>o</span></div>
+        <button class="btn-secondary" onclick="showScreen('screen-register')">Crear cuenta nueva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-register" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-login')">&#8592;</button>
+        <h2>Crear cuenta</h2>
+        <span></span>
+      </div>
+      <div class="auth-form mt-20">
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <input type="text" id="reg-name" placeholder="Nombre completo" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <input type="email" id="reg-email" placeholder="Correo electrónico" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+          <input type="tel" id="reg-phone" placeholder="Teléfono" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input type="password" id="reg-password" placeholder="Contraseña" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input type="password" id="reg-password2" placeholder="Confirmar contraseña" />
+        </div>
+        <button class="btn-primary" onclick="doRegister()">Registrarse</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-recover" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-login')">&#8592;</button>
+        <h2>Recuperar acceso</h2>
+        <span></span>
+      </div>
+      <div class="auth-form mt-20">
+        <p class="info-text">Ingresa tu correo o teléfono y te enviaremos un código de verificación.</p>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <input type="text" id="recover-contact" placeholder="Correo o teléfono" />
+        </div>
+        <button class="btn-primary" onclick="sendRecoverCode()">Enviar código</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-verify-code" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-recover')">&#8592;</button>
+        <h2>Verificar código</h2>
+        <span></span>
+      </div>
+      <div class="auth-form mt-20">
+        <p class="info-text">Ingresa el código de 6 dígitos enviado a tu dispositivo.</p>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+          <input type="text" id="verify-code" placeholder="Código de verificación" maxlength="6" />
+        </div>
+        <button class="btn-primary" onclick="verifyCode()">Verificar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-new-password" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-verify-code')">&#8592;</button>
+        <h2>Nueva contraseña</h2>
+        <span></span>
+      </div>
+      <div class="auth-form mt-20">
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input type="password" id="new-pass" placeholder="Nueva contraseña" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input type="password" id="new-pass2" placeholder="Confirmar contraseña" />
+        </div>
+        <button class="btn-primary" onclick="saveNewPassword()">Guardar contraseña</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TÉRMINOS Y CONDICIONES - PÁGINA 1 ===== -->
+  <div id="screen-terms-1" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-login')">&#8592;</button>
+        <h2>Términos y condiciones</h2>
+        <span></span>
+      </div>
+      <div class="terms-body">
+        <div class="terms-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <p class="terms-intro">Antes de utilizar Fixly, lea y acepte los siguientes términos:</p>
+        <div class="terms-section">
+          <h4>1. Uso de la aplicación</h4>
+          <p>Fixly debe utilizarse únicamente para reportar problemas reales de la comunidad. No se permite utilizar la aplicación para realizar reportes falsos, enviar contenido ofensivo o perjudicar a otras personas.</p>
+        </div>
+        <div class="terms-section">
+          <h4>2. Información proporcionada</h4>
+          <p>El usuario debe ingresar información verdadera al crear su cuenta y al realizar un reporte. También será responsable de las fotografías y demás información que agregue.</p>
+        </div>
+        <div class="terms-section">
+          <h4>3. Cuenta y contraseña</h4>
+          <p>Cada usuario es responsable de mantener segura su cuenta y contraseña. No debe compartir sus datos de acceso con otras personas.</p>
+        </div>
+      </div>
+      <div class="terms-footer">
+        <button class="btn-primary" onclick="showScreen('screen-terms-2')">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TÉRMINOS Y CONDICIONES - PÁGINA 2 ===== -->
+  <div id="screen-terms-2" class="screen">
+    <div class="phone-container">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('screen-terms-1')">&#8592;</button>
+        <h2>Términos y condiciones</h2>
+        <span></span>
+      </div>
+      <div class="terms-body">
+        <div class="terms-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="terms-section">
+          <h4>4. Uso de los datos</h4>
+          <p>La información proporcionada será utilizada para el funcionamiento de Fixly, la creación de reportes y su seguimiento, de acuerdo con la política de privacidad de la aplicación.</p>
+        </div>
+        <div class="terms-section">
+          <h4>5. Permisos</h4>
+          <p>Cuando Fixly necesite utilizar la cámara o la ubicación para realizar un reporte, solicitará autorización al usuario antes de acceder a estos permisos.</p>
+        </div>
+        <div class="terms-section">
+          <h4>6. Aceptación</h4>
+          <p>Al seleccionar "Acepto los términos y condiciones" y continuar utilizando Fixly, el usuario confirma que leyó y acepta estas condiciones.</p>
+        </div>
+        <label class="terms-check-row">
+          <input type="checkbox" id="terms-checkbox" onchange="toggleAcceptBtn()" />
+          <span>Acepto los términos y condiciones</span>
+        </label>
+      </div>
+      <div class="terms-footer">
+        <button class="btn-primary" id="btn-accept-terms" onclick="acceptTerms()" disabled>Aceptar y continuar</button>
+        <button class="btn-secondary" onclick="showScreen('screen-login')" style="margin-top:10px">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="screen-home" class="screen">
+    <div class="phone-container app-container">
+
+      <div id="view-inicio" class="view active">
+        <div class="app-header">
+          <div>
+            <p class="greeting" id="greeting-text">Hola</p>
+            <h2 class="header-title">¿Qué reportamos hoy?</h2>
+          </div>
+          <div class="avatar" onclick="switchView('view-perfil'); setActiveNav('nav-perfil')">
+            <span id="avatar-initials">U</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-sent">0</span>
+            <span class="stat-label">Enviados</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-resolved">0</span>
+            <span class="stat-label">Resueltos</span>
+          </div>
+
+        </div>
+        <div class="section-title">Reportes recientes</div>
+        <div id="reports-list" class="reports-list"></div>
+      </div>
+
+      <div id="view-crear" class="view">
+        <div class="top-bar">
+          <button class="back-btn" onclick="switchView('view-inicio'); setActiveNav('nav-inicio')">&#8592;</button>
+          <h2>Nuevo reporte</h2>
+          <span></span>
+        </div>
+        <div class="form-scroll">
+          <div class="form-group">
+            <label>Tipo de problema</label>
+            <select id="report-type" onchange="checkCustomType()">
+              <option value="">Selecciona un tipo</option>
+              <option value="Basura">Basura</option>
+              <option value="Grafiti">Grafiti</option>
+              <option value="Daño vial">Daño vial</option>
+              <option value="Luminaria dañada">Luminaria dañada</option>
+              <option value="Árbol caído">Árbol caído</option>
+              <option value="Inseguridad">Inseguridad</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group" id="custom-type-group" style="display:none">
+            <label>Especifica el problema</label>
+            <input type="text" id="custom-type" placeholder="Describe el tipo de problema" />
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="report-desc" placeholder="Describe el problema con detalle..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Ubicación</label>
+            <div class="input-group">
+              <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <input type="text" id="report-location" placeholder="Calle, colonia, referencia..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Adjuntar evidencia</label>
+            <div class="file-upload-area" onclick="document.getElementById('report-file').click()">
+              <div id="file-preview-area">
+                <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+                <p>Toca para adjuntar imagen o archivo</p>
+              </div>
+            </div>
+            <input type="file" id="report-file" accept="image/*,.pdf,.doc,.docx" style="display:none" onchange="handleFileUpload(event)" />
+          </div>
+          <button class="btn-primary" onclick="submitReport()">Enviar reporte</button>
+        </div>
+      </div>
+
+      <div id="view-notificaciones" class="view">
+        <div class="app-header">
+          <h2 class="header-title">Notificaciones</h2>
+          <span class="notif-badge-header" id="notif-count">3</span>
+        </div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
+
+      <div id="view-perfil" class="view">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <span id="profile-initials">U</span>
+          </div>
+          <h2 id="profile-name">Usuario</h2>
+          <p id="profile-email" class="profile-email">correo@ejemplo.com</p>
+          <div class="profile-badge">Ciudadano Activo</div>
+        </div>
+        <div class="profile-info-card">
+          <div class="info-row">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <div style="flex:1">
+              <span class="info-label">Nombre</span>
+              <span class="info-value" id="profile-name-display">Usuario</span>
+            </div>
+            <button class="btn-inline-edit" onclick="openEditName()">Editar</button>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+            <div style="flex:1">
+              <span class="info-label">Teléfono</span>
+              <span class="info-value" id="profile-phone">No registrado</span>
+            </div>
+            <button class="btn-inline-edit" onclick="openEditPhone()">Editar</button>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div style="flex:1">
+              <span class="info-label">Ubicación</span>
+              <span class="info-value" id="profile-location">No registrada</span>
+            </div>
+            <button class="btn-inline-edit" onclick="openEditLocation()">Editar</button>
+          </div>
+          <div class="info-row">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <div>
+              <span class="info-label">Reportes enviados</span>
+              <span class="info-value" id="profile-reports">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item" onclick="switchView('view-seguridad')">
+            <span class="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            Seguridad
+            <span class="menu-arrow">&#8250;</span>
+          </div>
+          <div class="menu-item" onclick="switchView('view-Configuración')">
+            <span class="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            Configuración
+            <span class="menu-arrow">&#8250;</span>
+          </div>
+          <div class="menu-item" onclick="switchView('view-notificaciones'); setActiveNav('nav-notif')">
+            <span class="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            Notificaciones
+            <span class="menu-arrow">&#8250;</span>
+          </div>
+          <div class="menu-item danger" onclick="doLogout()">
+            <span class="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+            Cerrar sesión
+            <span class="menu-arrow">&#8250;</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-seguridad" class="view">
+        <div class="top-bar">
+          <button class="back-btn" onclick="switchView('view-perfil')">&#8592;</button>
+          <h2>Seguridad</h2>
+          <span></span>
+        </div>
+        <div class="form-scroll">
+          <div class="form-group">
+            <label>Contraseña actual</label>
+            <div class="input-group">
+              <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <input type="password" id="sec-current" placeholder="Contraseña actual" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nueva contraseña</label>
+            <div class="input-group">
+              <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+              <input type="password" id="sec-new" placeholder="Nueva contraseña" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirmar contraseña</label>
+            <div class="input-group">
+              <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+              <input type="password" id="sec-confirm" placeholder="Confirmar contraseña" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="changePassword()">Actualizar contraseña</button>
+        </div>
+      </div>
+
+      <div id="view-Configuración" class="view">
+        <div class="top-bar">
+          <button class="back-btn" onclick="switchView('view-perfil')">&#8592;</button>
+          <h2>Configuración</h2>
+          <span></span>
+        </div>
+        <div class="settings-list">
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <div>
+                <span class="setting-title">Modo oscuro</span>
+                <span class="setting-desc">Cambia el tema de la app</span>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <div>
+                <span class="setting-title">Notificaciones push</span>
+                <span class="setting-desc">Recibe alertas de tus reportes</span>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="notif-toggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div>
+                <span class="setting-title">Ubicación automática</span>
+                <span class="setting-desc">Detectar ubicación al reportar</span>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="location-toggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <div>
+                <span class="setting-title">Idioma</span>
+                <span class="setting-desc">Español</span>
+              </div>
+            </div>
+            <span class="menu-arrow">&#8250;</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" id="nav-inicio" onclick="switchView('view-inicio'); setActiveNav('nav-inicio')">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="nav-label">Inicio</span>
+        </button>
+        <button class="nav-btn" id="nav-crear" onclick="switchView('view-crear'); setActiveNav('nav-crear')">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+          <span class="nav-label">Reportar</span>
+        </button>
+        <button class="nav-btn" id="nav-notif" onclick="switchView('view-notificaciones'); setActiveNav('nav-notif')">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+          <span class="nav-label">Alertas</span>
+        </button>
+        <button class="nav-btn" id="nav-perfil" onclick="switchView('view-perfil'); setActiveNav('nav-perfil')">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="nav-label">Perfil</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <div id="edit-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3>Editar reporte</h3>
+      <input type="hidden" id="edit-id" />
+      <div class="form-group">
+        <label>Tipo</label>
+        <select id="edit-type">
+          <option value="Basura">Basura</option>
+          <option value="Grafiti">Grafiti</option>
+          <option value="Daño vial">Daño vial</option>
+          <option value="Luminaria dañada">Luminaria dañada</option>
+          <option value="Árbol caído">Árbol caído</option>
+          <option value="Inseguridad">Inseguridad</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea id="edit-desc"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Ubicación</label>
+        <input type="text" id="edit-location" />
+      </div>
+      <div class="form-group">
+        <label>Estado</label>
+        <select id="edit-status">
+          <option value="Pendiente">Pendiente</option>
+          <option value="En revisión">En revisión</option>
+          <option value="Resuelto">Resuelto</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditModal()">Cancelar</button>
+        <button class="btn-primary" onclick="saveEdit()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-name-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3>Cambiar nombre</h3>
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" id="edit-name-input" placeholder="Escribe tu nombre completo" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditName()">Cancelar</button>
+        <button class="btn-primary" onclick="saveEditName()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-phone-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3>Cambiar teléfono</h3>
+      <div class="form-group">
+        <label>Número de teléfono</label>
+        <input type="tel" id="edit-phone-input" placeholder="Ej. 55 1234 5678" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditPhone()">Cancelar</button>
+        <button class="btn-primary" onclick="saveEditPhone()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-location-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3>Cambiar ubicación</h3>
+      <div class="form-group">
+        <label>Tu colonia o municipio</label>
+        <input type="text" id="edit-location-input" placeholder="Ej. Col. Centro, CDMX" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditLocation()">Cancelar</button>
+        <button class="btn-primary" onclick="saveEditLocation()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
